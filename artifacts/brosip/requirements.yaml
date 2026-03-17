@@ -1,0 +1,30 @@
+packages:
+  "framer-motion": "Required for smooth scroll animations, stagger effects, and page transitions"
+  "react-hook-form": "For robust contact form state management"
+  "@hookform/resolvers": "For Zod schema validation integration with react-hook-form"
+  "zod": "For contact form validation schema"
+  "clsx": "For conditional class names"
+  "tailwind-merge": "For merging tailwind classes safely"
+
+images:
+  - path: "artifacts/brosip/public/images/hero-bg.png"
+    description: "Abstract fluid water ripple background in deep blue and light blue-green with glassmorphism light leaks, highly detailed, 8k resolution, premium and refreshing feel"
+    aspect_ratio: "16:9"
+  - path: "artifacts/brosip/public/images/bottle-500ml.png"
+    description: "A premium, crystal clear 500ml plastic water bottle with a blue and green label, splashing pristine water around it, isolated on a clean bright background, studio lighting"
+    aspect_ratio: "3:4"
+  - path: "artifacts/brosip/public/images/bottle-1l.png"
+    description: "A premium, crystal clear 1 Liter plastic water bottle with a blue and green label, condensation drops on the outside, isolated on a clean bright background, studio lighting"
+    aspect_ratio: "3:4"
+  - path: "artifacts/brosip/public/images/bottle-2l.png"
+    description: "A premium, large 2 Liter plastic water bottle with a blue and green label, pure and refreshing, isolated on a clean bright background, studio lighting"
+    aspect_ratio: "3:4"
+  - path: "artifacts/brosip/public/images/jar-20l.png"
+    description: "A premium, large 20 Liter transparent blue water dispenser jar with a green cap, pure and clean, isolated on a bright background, 3D render style"
+    aspect_ratio: "1:1"
+
+notes:
+  - Formspree endpoint is https://formspree.io/f/xpwprnqk
+  - Using framer-motion for all scroll reveal animations
+  - Smooth scrolling implemented natively via CSS html { scroll-behavior: smooth }
+  - Logo expected at public/brosip-logo.png

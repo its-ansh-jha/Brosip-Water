@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Brosip - Pure Drinking Water"
+version = "1.0.0"
+id = "artifacts/brosip"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 21598
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/brosip run dev"
+
+[services.env]
+PORT = "21598"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/brosip", "run", "build"]
+publicDir = "artifacts/brosip/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
