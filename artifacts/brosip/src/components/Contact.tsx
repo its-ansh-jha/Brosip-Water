@@ -83,8 +83,7 @@ export function Contact() {
                 </div>
                 <div>
                   <h4 className="text-white font-semibold text-lg">Call Us</h4>
-                  <p className="text-primary-foreground/70 mb-1">+91 98765 43210</p>
-                  <p className="text-primary-foreground/70">+91 98765 43211</p>
+                  <p className="text-primary-foreground/70 mb-1">+91 6287174616</p>
                 </div>
               </div>
               
@@ -94,8 +93,7 @@ export function Contact() {
                 </div>
                 <div>
                   <h4 className="text-white font-semibold text-lg">Email Us</h4>
-                  <p className="text-primary-foreground/70">info@brosip.com</p>
-                  <p className="text-primary-foreground/70">sales@brosip.com</p>
+                  <p className="text-primary-foreground/70">contact@brosip.in</p>
                 </div>
               </div>
               
@@ -107,8 +105,8 @@ export function Contact() {
                   <h4 className="text-white font-semibold text-lg">Visit Us</h4>
                   <p className="text-primary-foreground/70 leading-relaxed max-w-[250px]">
                     Brosip Water Pvt. Ltd.,<br />
-                    Industrial Area, Phase 2,<br />
-                    Your City - 400001
+                    Tirhuta Madhubani Bihar<br />
+                    Madhubani - 847224
                   </p>
                 </div>
               </div>
