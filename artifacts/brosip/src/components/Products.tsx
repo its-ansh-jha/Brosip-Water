@@ -16,20 +16,6 @@ const products = [
     image: "bottle-1l.png",
     features: ["Daily hydration", "Family meals", "Recyclable PET"],
     popular: true
-  },
-  {
-    id: "2l",
-    name: "Brosip 2L",
-    description: "Generous size for long trips, picnics, or sharing with family.",
-    image: "bottle-2l.png",
-    features: ["Family size", "Sturdy base", "Recyclable PET"]
-  },
-  {
-    id: "20l",
-    name: "Brosip 20L Jar",
-    description: "Bulk supply for home dispensers and office water coolers.",
-    image: "jar-20l.png",
-    features: ["Eco-friendly returnable", "Dispenser ready", "Value for money"]
   }
 ];
 
@@ -63,11 +49,11 @@ export function Products() {
             transition={{ delay: 0.2 }}
             className="text-lg text-muted-foreground"
           >
-            From personal bottles for your active lifestyle to bulk jars for your home, we have the perfect size for you.
+            Two perfect sizes for every occasion, whether you're on-the-go or at home.
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-2xl mx-auto">
           {products.map((product, idx) => (
             <motion.div
               key={product.id}
