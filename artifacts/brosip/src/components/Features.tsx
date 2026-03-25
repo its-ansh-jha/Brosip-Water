@@ -18,7 +18,7 @@ const features = [
   },
   {
     title: "Eco-Friendly",
-    description: "Our PET bottles are 100% recyclable, and our 20L jars are thoroughly sanitized and reused.",
+    description: "Our PET bottles are 100% recyclable.",
     icon: Leaf,
     color: "text-accent",
     bg: "bg-accent/10"
