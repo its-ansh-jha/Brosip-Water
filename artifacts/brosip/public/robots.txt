@@ -1,0 +1,48 @@
+# Brosip — robots.txt
+# https://brosip.in
+
+# Allow all beneficial search engines and AI search bots
+User-agent: *
+Allow: /
+
+# Allow beneficial AI search bots (feeds into AI Overviews / ChatGPT Search)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Block non-beneficial AI training scrapers
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Block access to development/build artifacts
+User-agent: *
+Disallow: /src/
+Disallow: /node_modules/
+Disallow: /.local/
+Disallow: /attached_assets/
+
+# Crawl-delay for courtesy
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://brosip.in/sitemap.xml

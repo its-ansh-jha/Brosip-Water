@@ -1,0 +1,33 @@
+{
+  "name": "Brosip | Pure Packaged Drinking Water",
+  "short_name": "Brosip",
+  "description": "100% pure, BIS certified packaged drinking water with multi-stage RO & UV purification.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1B4F8C",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/brosip-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brosip-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["food", "health"],
+  "screenshots": [
+    {
+      "src": "/opengraph.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "label": "Brosip Homepage"
+    }
+  ]
+}

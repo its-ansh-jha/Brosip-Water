@@ -73,7 +73,7 @@ export function Products() {
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <img 
                   src={`${import.meta.env.BASE_URL}images/${product.image}`} 
-                  alt={product.name} 
+                  alt={`${product.name} — BIS Certified Pure Packaged Drinking Water`} 
                   className="h-full w-auto object-contain drop-shadow-lg group-hover:scale-110 transition-transform duration-500 ease-out"
                 />
               </div>

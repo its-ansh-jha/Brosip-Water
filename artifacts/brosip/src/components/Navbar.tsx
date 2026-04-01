@@ -42,7 +42,7 @@ export function Navbar() {
         <a href="#home" className="flex items-center gap-2 z-50">
           <img 
             src={`${import.meta.env.BASE_URL}brosip-logo.png`} 
-            alt="Brosip Logo" 
+            alt="Brosip Pure Packaged Drinking Water — Official Logo" 
             className="h-10 w-auto object-contain drop-shadow-sm"
             onError={(e) => {
               // Fallback if logo isn't available yet

@@ -8,7 +8,7 @@ export function Hero() {
       <div className="absolute inset-0 z-0">
         <img
           src={`${import.meta.env.BASE_URL}images/hero-bg.png`}
-          alt="Water ripples"
+          alt="Pure packaged drinking water ripples — Brosip"
           className="w-full h-full object-cover opacity-30 object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/60 to-secondary/10 backdrop-blur-[2px]"></div>
@@ -78,7 +78,7 @@ export function Hero() {
               <div className="absolute inset-0 bg-secondary/20 blur-3xl rounded-full scale-150"></div>
               <img 
                 src={`${import.meta.env.BASE_URL}images/bottle-1l.png`}
-                alt="Brosip 1L Bottle" 
+                alt="Brosip 1 Litre BIS Certified Packaged Drinking Water Bottle" 
                 className="h-[500px] w-auto object-contain drop-shadow-2xl relative z-10"
               />
             </motion.div>
@@ -86,7 +86,7 @@ export function Hero() {
             {/* Floating smaller bottles */}
             <motion.img 
               src={`${import.meta.env.BASE_URL}images/bottle-500ml.png`}
-              alt="Brosip 500ml Bottle" 
+              alt="Brosip 500ml BIS Certified Packaged Drinking Water Bottle" 
               className="absolute left-0 top-20 h-[300px] w-auto object-contain drop-shadow-xl animate-float-delayed z-10 blur-[1px] opacity-80"
             />
             

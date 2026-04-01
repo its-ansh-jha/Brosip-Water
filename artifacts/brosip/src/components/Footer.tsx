@@ -13,7 +13,7 @@ export function Footer() {
             <a href="#home" className="inline-block mb-6 bg-white p-2 rounded-xl">
               <img 
                 src={`${import.meta.env.BASE_URL}brosip-logo.png`} 
-                alt="Brosip Logo" 
+                alt="Brosip Pure Packaged Drinking Water — Official Logo" 
                 className="h-10 w-auto"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
