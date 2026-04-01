@@ -49,17 +49,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Legal */}
-          <div>
-            <h4 className="text-lg font-bold mb-6 font-display">Legal</h4>
-            <ul className="space-y-4">
-              <li><a href="#" className="text-white/60 hover:text-secondary transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="text-white/60 hover:text-secondary transition-colors">Terms of Service</a></li>
-              <li><a href="#" className="text-white/60 hover:text-secondary transition-colors">Refund Policy</a></li>
-              <li><a href="#contact" className="text-white/60 hover:text-secondary transition-colors">Contact Support</a></li>
-            </ul>
-          </div>
-
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-white/40 text-sm">
