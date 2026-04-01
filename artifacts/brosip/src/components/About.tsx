@@ -1,12 +1,6 @@
 import { motion } from "framer-motion";
-import { ShieldCheck, Activity, Users, MapPin } from "lucide-react";
 
-const stats = [
-  { icon: Activity, value: "10+", label: "Years of Trust", color: "text-secondary", bg: "bg-secondary/10" },
-  { icon: MapPin, value: "500+", label: "Distribution Points", color: "text-primary", bg: "bg-primary/10" },
-  { icon: Users, value: "1M+", label: "Happy Customers", color: "text-accent", bg: "bg-accent/10" },
-  { icon: ShieldCheck, value: "99.9%", label: "Purity Rate", color: "text-secondary", bg: "bg-secondary/10" },
-];
+const stats: never[] = [];
 
 export function About() {
   return (
