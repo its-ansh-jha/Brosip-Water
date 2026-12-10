@@ -3,19 +3,15 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
-import { z } from "zod/v4";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { cn } from "@/lib/utils";
 
-const contactSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
-  phone: z.string().optional(),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-  consent: z.boolean().refine(value => value, "Please confirm that we can use these details to reply."),
-});
-
-type ContactFormData = z.infer<typeof contactSchema>;
+type ContactFormData = {
+  name: string;
+  email: string;
+  phone?: string;
+  message: string;
+  consent: boolean;
+};
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -25,9 +21,7 @@ export function Contact() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormData>({
-    resolver: zodResolver(contactSchema),
-  });
+  } = useForm<ContactFormData>();
 
   const onSubmit = async ({ consent, ...data }: ContactFormData) => {
     setStatus("submitting");
@@ -143,7 +137,7 @@ export function Contact() {
                   <label htmlFor="name" className="text-sm font-medium text-foreground">Full Name *</label>
                   <input
                     id="name"
-                    {...register("name")}
+                    {...register("name", { required: "Please enter your name", minLength: { value: 2, message: "Name must be at least 2 characters" } })}
                     placeholder="John Doe"
                     className={cn(
                       "w-full px-4 py-3 rounded-xl bg-slate-50 border transition-all focus:outline-none focus:ring-2 focus:ring-primary/20",
@@ -159,7 +153,7 @@ export function Contact() {
                     <input
                       id="email"
                       type="email"
-                      {...register("email")}
+                      {...register("email", { required: "Please enter your email address" })}
                       placeholder="john@example.com"
                       className={cn(
                         "w-full px-4 py-3 rounded-xl bg-slate-50 border transition-all focus:outline-none focus:ring-2 focus:ring-primary/20",
@@ -185,7 +179,7 @@ export function Contact() {
                   <label htmlFor="message" className="text-sm font-medium text-foreground">Message *</label>
                   <textarea
                     id="message"
-                    {...register("message")}
+                    {...register("message", { required: "Please enter your message", minLength: { value: 10, message: "Message must be at least 10 characters" } })}
                     placeholder="How can we help you?"
                     rows={4}
                     className={cn(
@@ -204,7 +198,7 @@ export function Contact() {
                   </details>
                 </div>
                 <label className="flex items-start gap-2 text-sm text-foreground">
-                  <input type="checkbox" {...register("consent")} required className="mt-1" aria-describedby="contact-privacy-notice" />
+                  <input type="checkbox" {...register("consent", { required: "Please confirm that we can use these details to reply." })} required className="mt-1" aria-describedby="contact-privacy-notice" />
                   <span>I agree to Brosip using these details to respond to my message.</span>
                 </label>
                 {errors.consent && <p role="alert" className="text-sm text-destructive">{errors.consent.message}</p>}
