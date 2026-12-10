@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
+import { z } from "zod/v4";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,7 @@ const contactSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
   phone: z.string().optional(),
   message: z.string().min(10, "Message must be at least 10 characters"),
+  consent: z.boolean().refine(value => value, "Please confirm that we can use these details to reply."),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -27,7 +29,7 @@ export function Contact() {
     resolver: zodResolver(contactSchema),
   });
 
-  const onSubmit = async (data: ContactFormData) => {
+  const onSubmit = async ({ consent, ...data }: ContactFormData) => {
     setStatus("submitting");
     try {
       const response = await fetch("https://formspree.io/f/mnjozgjy", {
@@ -36,7 +38,7 @@ export function Contact() {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, consent, privacy_notice_version: "2026-12-10" }),
       });
 
       if (response.ok) {
@@ -193,6 +195,19 @@ export function Contact() {
                   />
                   {errors.message && <p className="text-xs text-destructive mt-1">{errors.message.message}</p>}
                 </div>
+
+                <div className="space-y-2 text-sm text-muted-foreground" id="contact-privacy-notice">
+                  <p>Brosip uses your name, email address, optional phone number and message to reply or discuss supply and delivery. Formspree delivers your message. <a className="underline" href="mailto:contact@brosip.in?subject=Privacy%20request">Withdraw consent by email</a> or read about <Link className="underline" href="/privacy#privacy-rights">privacy rights and complaints</Link>.</p>
+                  <details lang="hi">
+                    <summary>हिन्दी में सूचना</summary>
+                    <p>Brosip जवाब देने और आपूर्ति या डिलीवरी पर बात करने के लिए आपका नाम, ईमेल, वैकल्पिक फ़ोन नंबर और संदेश इस्तेमाल करता है। Formspree आपका संदेश भेजता है। <a className="underline" href="mailto:contact@brosip.in?subject=Privacy%20request">ईमेल से सहमति वापस लें</a> या <Link className="underline" href="/privacy#privacy-rights">गोपनीयता अधिकार और शिकायत</Link> की जानकारी पढ़ें।</p>
+                  </details>
+                </div>
+                <label className="flex items-start gap-2 text-sm text-foreground">
+                  <input type="checkbox" {...register("consent")} required className="mt-1" aria-describedby="contact-privacy-notice" />
+                  <span>I agree to Brosip using these details to respond to my message.</span>
+                </label>
+                {errors.consent && <p role="alert" className="text-sm text-destructive">{errors.consent.message}</p>}
 
                 {status === "error" && (
                   <div className="p-3 rounded-xl bg-destructive/10 text-destructive text-sm flex items-center gap-2">
