@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Instagram, Facebook, Twitter } from "lucide-react";
 
 export function Footer() {
@@ -53,7 +54,8 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-white/40 text-sm">
           <p>© {currentYear} Brosip Water Pvt. Ltd. All Rights Reserved.</p>
-          <p className="font-medium text-white/60">Sip Pure. Live Better.</p>
+          <Link className="font-medium text-white/80 underline hover:text-white" href="/privacy">Privacy &amp; data rights</Link>
+          <button type="button" className="site-privacy-link text-white/80 hover:text-white" data-cookie-preferences>Cookie settings</button>
         </div>
       </div>
     </footer>
