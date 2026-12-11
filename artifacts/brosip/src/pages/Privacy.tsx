@@ -15,7 +15,7 @@ export default function Privacy() {
 
   return (
     <main className="mx-auto max-w-3xl space-y-8 px-6 py-16 text-foreground">
-      <Link className="underline" href="/">Back to Brosip</Link>
+      <div className="flex flex-wrap items-center gap-4"><Link className="underline" href="/">Back to Brosip</Link><button type="button" className="site-privacy-link" data-cookie-preferences>Cookie settings</button></div>
       <header>
         <h1 id="privacy-title" tabIndex={-1} className="text-4xl font-display font-bold">Privacy notice</h1>
         <p className="mt-2 text-muted-foreground">Brosip Water · Updated 10 December 2026</p>
@@ -34,9 +34,12 @@ export default function Privacy() {
       </section>
       <section id="privacy-rights" tabIndex={-1} className="space-y-3">
         <h2 className="text-2xl font-bold">Privacy requests and complaints</h2>
-        <p>Email <a className="underline" href={privacyEmail}>{email}</a> to withdraw consent, ask for access, correction, completion, updating or erasure, make a nomination as provided by law, or raise a grievance. Tell us which email or phone you used and what you need. We may ask you to verify your identity. We aim to respond promptly and within 90 days.</p>
-        <p>If your concern remains unresolved after using our grievance process, you may complain to the Data Protection Board of India when its complaint process is available. See <a className="underline" href="https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa">MeitY’s official notices</a> for updates.</p>
-        <details lang="hi"><summary>अधिकार और शिकायत</summary><p>सहमति वापस लेने, डेटा देखने, सुधारने, पूरा करने, अपडेट करने या मिटाने, किसी को नामित करने या शिकायत के लिए <a className="underline" href={privacyEmail}>{email}</a> पर लिखें। संपर्क में इस्तेमाल किया गया ईमेल या फ़ोन नंबर और अपना अनुरोध बताएं। हम पहचान की पुष्टि कर सकते हैं। हम शिकायत का जवाब जल्द से जल्द और 90 दिनों के भीतर देने का लक्ष्य रखते हैं। समाधान न मिलने पर, शिकायत प्रक्रिया उपलब्ध होने पर भारतीय डेटा संरक्षण बोर्ड से संपर्क करें।</p></details>
+        <div data-privacy-language>
+          <div data-privacy-copy="en"><p>Email <a className="underline" href={privacyEmail}>{email}</a> to withdraw consent, ask for access, correction, completion, updating or erasure, make a nomination as provided by law, or raise a grievance. Tell us which email or phone you used and what you need. We may ask you to verify your identity. We aim to respond promptly and within 90 days.</p>
+          <p>If your concern remains unresolved after using our grievance process, you may complain to the Data Protection Board of India when its complaint process is available. See <a className="underline" href="https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa">MeitY’s official notices</a> for updates.</p></div>
+          <div data-privacy-copy="hi" lang="hi" hidden><p>सहमति वापस लेने, डेटा देखने, सुधारने, पूरा करने, अपडेट करने या मिटाने, किसी को नामित करने या शिकायत के लिए <a className="underline" href={privacyEmail}>{email}</a> पर लिखें। संपर्क में इस्तेमाल किया गया ईमेल या फ़ोन नंबर और अपना अनुरोध बताएं। हम पहचान की पुष्टि कर सकते हैं। हम शिकायत का जवाब जल्द से जल्द और 90 दिनों के भीतर देने का लक्ष्य रखते हैं। समाधान न मिलने पर, शिकायत प्रक्रिया उपलब्ध होने पर भारतीय डेटा संरक्षण बोर्ड से संपर्क करें।</p></div>
+          <button type="button" className="site-privacy-link" data-privacy-language-toggle>View in Hindi</button>
+        </div>
       </section>
     </main>
   );

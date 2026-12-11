@@ -191,11 +191,11 @@ export function Contact() {
                 </div>
 
                 <div className="space-y-2 text-sm text-muted-foreground" id="contact-privacy-notice">
-                  <p>Brosip uses your name, email address, optional phone number and message to reply or discuss supply and delivery. Formspree delivers your message. <a className="underline" href="mailto:contact@brosip.in?subject=Privacy%20request">Withdraw consent by email</a> or read about <Link className="underline" href="/privacy#privacy-rights">privacy rights and complaints</Link>.</p>
-                  <details lang="hi">
-                    <summary>हिन्दी में सूचना</summary>
-                    <p>Brosip जवाब देने और आपूर्ति या डिलीवरी पर बात करने के लिए आपका नाम, ईमेल, वैकल्पिक फ़ोन नंबर और संदेश इस्तेमाल करता है। Formspree आपका संदेश भेजता है। <a className="underline" href="mailto:contact@brosip.in?subject=Privacy%20request">ईमेल से सहमति वापस लें</a> या <Link className="underline" href="/privacy#privacy-rights">गोपनीयता अधिकार और शिकायत</Link> की जानकारी पढ़ें।</p>
-                  </details>
+                  <div data-privacy-language>
+                    <div data-privacy-copy="en"><p>Brosip uses your name, email address, optional phone number and message to reply or discuss supply and delivery. Formspree delivers your message. <a className="underline" href="mailto:contact@brosip.in?subject=Privacy%20request">Withdraw consent by email</a> or read about <Link className="underline" href="/privacy#privacy-rights">privacy rights and complaints</Link>.</p></div>
+                    <div data-privacy-copy="hi" lang="hi" hidden><p>Brosip जवाब देने और आपूर्ति या डिलीवरी पर बात करने के लिए आपका नाम, ईमेल, वैकल्पिक फ़ोन नंबर और संदेश इस्तेमाल करता है। Formspree आपका संदेश भेजता है। <a className="underline" href="mailto:contact@brosip.in?subject=Privacy%20request">ईमेल से सहमति वापस लें</a> या <Link className="underline" href="/privacy#privacy-rights">गोपनीयता अधिकार और शिकायत</Link> की जानकारी पढ़ें।</p></div>
+                    <button type="button" className="site-privacy-link" data-privacy-language-toggle>View in Hindi</button>
+                  </div>
                 </div>
                 <label className="flex items-start gap-2 text-sm text-foreground">
                   <input type="checkbox" {...register("consent", { required: "Please confirm that we can use these details to reply." })} required className="mt-1" aria-describedby="contact-privacy-notice" />
